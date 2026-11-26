@@ -4,8 +4,13 @@ import {
   SimilarityReport, StudentAnalytics, FacultyAnalytics
 } from '../types';
 
+const rawBaseUrl = (import.meta as any).env?.VITE_API_BASE_URL;
+const baseURL = rawBaseUrl
+  ? (rawBaseUrl.endsWith('/api') ? rawBaseUrl : `${rawBaseUrl.replace(/\/$/, '')}/api`)
+  : '/api';
+
 const api = axios.create({
-  baseURL: '/api',
+  baseURL,
   headers: {
     'Content-Type': 'application/json',
   },
